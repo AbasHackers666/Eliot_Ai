@@ -11,17 +11,17 @@ app.use(express.json());
 const DB_FILE = "./db.json";
 
 // خواندن DB
-function loadDB(){
-    try{
+function loadDB() {
+    try {
         return JSON.parse(fs.readFileSync(DB_FILE));
-    }catch{
-        return { users:[], logs:[], chats:{} };
+    } catch {
+        return { users: [], logs: [], chats: {} };
     }
 }
 
 // ذخیره DB
-function saveDB(db){
-    fs.writeFileSync(DB_FILE, JSON.stringify(db,null,2));
+function saveDB(db) {
+    fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
 }
 
 let db = loadDB();
@@ -29,23 +29,20 @@ let db = loadDB();
 /* =========================
    🔐 REGISTER + LIVE LOG
 ========================= */
-app.post("/register",(req,res)=>{
+app.post("/register", (req, res) => {
 
     const user = req.body;
 
-    // ذخیره کاربر
     db.users.push(user);
 
-    // ذخیره لاگ
     db.logs.push({
-        type:"login",
+        type: "login",
         user,
-        time:new Date().toISOString()
+        time: new Date().toISOString()
     });
 
     saveDB(db);
 
-    // 🔥 LIVE LOG در ترموکس
     console.log("\n🔥 NEW USER LOGIN");
     console.log("👤 Name:", user.name);
     console.log("👥 Family:", user.family);
@@ -54,56 +51,71 @@ app.post("/register",(req,res)=>{
     console.log("⏰ Time:", new Date().toLocaleString());
     console.log("──────────────────────────\n");
 
-    res.json({ok:true});
+    res.json({ ok: true });
 });
 
 /* =========================
    🤖 CHAT AI
 ========================= */
-app.post("/chat",async(req,res)=>{
+app.post("/chat", async (req, res) => {
 
-    try{
+    try {
 
         const response = await axios.post(
             "https://openrouter.ai/api/v1/chat/completions",
             {
-                model:"openai/gpt-oss-20b",
-                messages:[
-                    {role:"system",content:"تو Eliot AI هستی. کوتاه و دقیق جواب بده."},
-                    {role:"user",content:req.body.message}
+                model: "openai/gpt-oss-20b",
+                messages: [
+                    {
+                        role: "system",
+                        content: "تو Eliot AI هستی. کوتاه و دقیق جواب بده."
+                    },
+                    {
+                        role: "user",
+                        content: req.body.message
+                    }
                 ]
             },
             {
-                headers:{
-                    Authorization:`Bearer ${API_KEY}`,
-                    "Content-Type":"application/json"
+                headers: {
+                    Authorization: `Bearer ${API_KEY}`,
+                    "Content-Type": "application/json"
                 }
             }
         );
 
         res.json({
-            reply:response.data.choices[0].message.content
+            reply: response.data.choices[0].message.content
         });
 
-    }catch(err){
+    } catch (err) {
+
         console.log("AI ERROR:", err.message);
-        res.json({reply:"❌ خطا در اتصال به AI"});
+
+        res.json({
+            reply: "❌ خطا در اتصال به AI"
+        });
     }
-
 });
 
-/* ========================= */
-app.listen(3000,()=>{
-    console.log("🚀 Eliot AI Server Running on http://localhost:3000");
-});
 /* =========================
    🔐 ADMIN PANEL API
 ========================= */
 
-app.get("/admin/users",(req,res)=>{
+app.get("/admin/users", (req, res) => {
     res.json(db.users);
 });
 
-app.get("/admin/logs",(req,res)=>{
+app.get("/admin/logs", (req, res) => {
     res.json(db.logs);
+});
+
+/* =========================
+   🚀 START SERVER
+========================= */
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`🚀 Eliot AI Server Running on port ${PORT}`);
 });
