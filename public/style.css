@@ -1,0 +1,99 @@
+body{
+margin:0;
+font-family:Arial;
+background:#0b0f19;
+color:white;
+}
+
+/* همه صفحه‌ها */
+#intro,#login,#chat{
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:15px;
+}
+
+/* دکمه‌ها */
+button{
+background:#2563eb;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* 🔐 LOGIN (فرم کوچیک) */
+#login input{
+width:90%;
+max-width:260px;
+padding:10px;
+margin:6px 0;
+border:none;
+border-radius:8px;
+font-size:14px;
+background:#111827;
+color:white;
+outline:none;
+}
+
+/* 💬 CHAT */
+#chat{
+justify-content:space-between;
+padding:0;
+}
+
+#messages{
+flex:1;
+width:100%;
+overflow-y:auto;
+padding:10px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+/* پیام کاربر */
+.msg-user{
+background:#2563eb;
+padding:10px;
+border-radius:10px;
+align-self:flex-end;
+max-width:80%;
+}
+
+/* پیام AI */
+.msg-bot{
+background:#1f2937;
+padding:10px;
+border-radius:10px;
+align-self:flex-start;
+max-width:80%;
+}
+
+/* ورودی پیام پایین صفحه */
+.inputBox{
+display:flex;
+width:100%;
+padding:10px;
+background:#111827;
+position:sticky;
+bottom:0;
+}
+
+.inputBox input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+.sendBtn{
+width:50px;
+margin-left:5px;
+}

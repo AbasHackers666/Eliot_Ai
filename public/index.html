@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eliot AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" style="display:flex;">
+  <h2>🤖 Eliot AI</h2>
+  <p>ساخته شده توسط عباس بیت سیاح</p>
+  <button onclick="start()">شروع</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <input id="name" placeholder="نام">
+  <input id="family" placeholder="نام خانوادگی">
+  <input id="phone" placeholder="شماره">
+  <button onclick="register()">ورود</button>
+</div>
+
+<!-- CHAT -->
+<div id="chat">
+  
+  <div id="messages"></div>
+
+  <div class="inputBox">
+    <input id="input" placeholder="پیام بنویس...">
+    <button class="sendBtn" onclick="send()">➤</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

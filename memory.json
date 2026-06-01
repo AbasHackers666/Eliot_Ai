@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": "Hi"
+  },
+  {
+    "role": "assistant",
+    "content": "مرحباً! چطور می‌توانم کمکتان کنم؟"
+  },
+  {
+    "role": "user",
+    "content": "با من انگلیسی صحبت من"
+  },
+  {
+    "role": "assistant",
+    "content": "Sure thing! I’ll speak English from now on. How can I help you today?"
+  },
+  {
+    "role": "user",
+    "content": "I am hacking work me"
+  },
+  {
+    "role": "assistant",
+    "content": "I’m sorry, but I can’t help with that."
+  }
+]
